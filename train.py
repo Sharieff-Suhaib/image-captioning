@@ -17,3 +17,35 @@ from keras.layers import Input,Dense,LSTM,Embedding,Dropout,add
 captions_path = "dataset/captions.txt"
 captions_mapping = {}
 
+with open(captions_path,'r') as file:
+    next(file)
+
+    for line in file:
+        tokens = line.strip().split(',')
+        image_name = tokens[0]
+        caption = " ".join(tokens[1:])
+        image_id = image_name.split('.')[0]
+
+        if image_id not in captions_mapping:
+            captions_mapping[image_id] = []
+        captions_mapping[image_id].append(caption)
+
+# print(list(captions_mapping.items())[:2])
+
+
+def clean_captions(mapping):
+    
+    for image_id,caption_list in mapping.items():
+
+        for i in range(len(caption_list)):
+            caption = caption_list[i]
+
+            caption = caption.lower()
+            caption = caption.replace('[^A-Za-z]',' ')
+            caption = caption.replace('\s+',' ')
+            caption = caption.strip()
+            
+            caption = 'startseq ' + caption + ' endseq'
+            caption_list[i] = caption
+clean_captions(captions_mapping)
+# print(captions_mapping['1000268201_693b08cb0e'])
