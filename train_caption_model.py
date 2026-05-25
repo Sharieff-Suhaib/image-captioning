@@ -1,18 +1,11 @@
-import os
-import numpy as np
-import pandas as pd
 import keras
-import tensorflow as tf
-
-from keras.applications.inception_v3 import InceptionV3
-from keras.applications.inception_v3 import preprocess_input
-
-from keras.preprocessing.image import load_img,img_to_array
-from keras.src.legacy.preprocessing.text import Tokenizer
-from keras.preprocessing.sequence import pad_sequences
-
 from keras.models import Model
 from keras.layers import Input,Dense,LSTM,Embedding,Dropout,add
+
+from keras.preprocessing.sequence import pad_sequences
+from keras.src.legacy.preprocessing.text import Tokenizer
+import re
+import pickle 
 
 captions_path = "dataset/captions.txt"
 captions_mapping = {}
@@ -41,8 +34,8 @@ def clean_captions(mapping):
             caption = caption_list[i]
 
             caption = caption.lower()
-            caption = caption.replace('[^A-Za-z]',' ')
-            caption = caption.replace('\s+',' ')
+            caption = re.sub(r'[^a-zA-Z ]', ' ', caption)
+            caption = re.sub(r'\s+', ' ', caption)  
             caption = caption.strip()
             
             caption = 'startseq ' + caption + ' endseq'
@@ -67,3 +60,17 @@ vocab_size = len(tokenizer.word_index) + 1
 
 max_length = max(len(caption.split()) for caption in all_captions)
 # print(max_length)
+
+
+features = pickle.load(open("features/features.pkl","rb"))
+print("Features loaded successfully")
+
+
+image_ids = list(captions_mapping.keys())
+split = int(len(image_ids)*0.9)
+train = image_ids[:split]
+test = image_ids[split:]
+
+print("Training images",len(train))
+print("Testing images",len(test))
+
