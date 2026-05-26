@@ -19,7 +19,10 @@ import pickle
 
 base_model = InceptionV3(weights='imagenet')
 
-model = Model(base_model.input,base_model.layers[-2].output)
+model = Model(
+    base_model.input,
+    base_model.layers[-2].output
+)
 
 # print(model.summary())
 

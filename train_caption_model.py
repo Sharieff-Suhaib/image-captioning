@@ -60,6 +60,8 @@ vocab_size = len(tokenizer.word_index) + 1
 
 max_length = max(len(caption.split()) for caption in all_captions)
 # print(max_length)
+def get_maxLength():
+    return max_length
 
 pickle.dump(
     tokenizer,
@@ -116,5 +118,5 @@ generator = data_generator(train,captions_mapping,features,tokenizer,
 
 model.fit(generator,epochs=epochs,steps_per_epoch=steps,verbose=1)
 
-model.save("models/image_caption_model.h5")
+model.save("models/image_caption_model.keras")
 print("Model saved successfully")
