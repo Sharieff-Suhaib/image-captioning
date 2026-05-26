@@ -61,6 +61,11 @@ vocab_size = len(tokenizer.word_index) + 1
 max_length = max(len(caption.split()) for caption in all_captions)
 # print(max_length)
 
+pickle.dump(
+    tokenizer,
+    open("models/tokenizer.pkl", "wb")
+)
+
 
 features = pickle.load(open("features/features.pkl","rb"))
 print("Features loaded successfully")
